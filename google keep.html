@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7fb">
+    <title>Kakera - メモ</title>
+    <link rel="stylesheet" href="google.keep.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <button class="menu-button" id="menu-button" type="button" aria-label="ナビゲーションを開く">☰</button>
+        <a class="brand" href="#" aria-label="Kakera メモ ホーム">
+          <span class="brand-mark" aria-hidden="true">k</span>
+          <span>Kakera</span>
+        </a>
+        <label class="search-box">
+          <span aria-hidden="true">⌕</span>
+          <input id="search-input" type="search" aria-label="メモを検索" placeholder="メモを検索" autocomplete="off">
+          <button id="clear-search" type="button" aria-label="検索をクリア" hidden>×</button>
+        </label>
+        <button class="new-note-button" id="header-new-note" type="button"><span aria-hidden="true">＋</span> 新しいメモ</button>
+      </header>
+
+      <div class="workspace">
+        <aside class="sidebar" id="sidebar" aria-label="メモの場所">
+          <nav>
+            <button class="nav-item is-active" type="button" data-view="notes">
+              <span aria-hidden="true">▤</span><span>メモ</span>
+            </button>
+            <button class="nav-item" type="button" data-view="archive">
+              <span aria-hidden="true">⌑</span><span>アーカイブ</span>
+            </button>
+            <button class="nav-item" type="button" data-view="trash">
+              <span aria-hidden="true">⌫</span><span>ゴミ箱</span>
+            </button>
+          </nav>
+          <p class="sidebar-hint">メモはこのブラウザーに保存されます。</p>
+        </aside>
+
+        <main class="main-content">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">YOUR SPACE</p>
+              <h1 id="view-title">メモ</h1>
+            </div>
+            <p class="note-count" id="note-count"></p>
+          </div>
+
+          <button class="compose-trigger" id="compose-trigger" type="button">
+            <span>メモを入力...</span><span class="compose-plus" aria-hidden="true">＋</span>
+          </button>
+
+          <section class="notes-grid" id="notes-grid" aria-label="メモ一覧" aria-live="polite"></section>
+          <section class="empty-state" id="empty-state" hidden>
+            <span class="empty-icon" aria-hidden="true">✦</span>
+            <h2 id="empty-title">ここからメモを作成</h2>
+            <p id="empty-description">思いついたことを、気軽に書き留めましょう。</p>
+            <button id="empty-new-note" type="button">メモを作成</button>
+          </section>
+          <p class="app-status" id="app-status" role="status" aria-live="polite"></p>
+        </main>
+      </div>
+    </div>
+
+    <dialog class="editor-dialog" id="editor-dialog" aria-labelledby="editor-heading">
+      <form id="note-form">
+        <div class="editor-topline">
+          <h2 id="editor-heading">新しいメモ</h2>
+          <button class="icon-button" id="type-toggle" type="button" aria-label="チェックリストに切り替え">☷</button>
+        </div>
+        <label class="visually-hidden" for="note-title">タイトル</label>
+        <input class="title-input" id="note-title" type="text" maxlength="120" placeholder="タイトル">
+        <label class="visually-hidden" for="note-body">メモの内容</label>
+        <textarea class="body-input" id="note-body" rows="7" maxlength="10000" placeholder="メモを入力..."></textarea>
+        <section class="checklist-panel" id="checklist-panel" hidden aria-label="チェックリスト">
+          <div class="checklist-rows" id="checklist-rows"></div>
+          <button class="add-item-button" id="add-checklist-item" type="button">＋ 項目を追加</button>
+        </section>
+        <div class="editor-tools">
+          <div class="color-options" id="color-options" aria-label="メモの色">
+            <button class="color-swatch is-selected" type="button" data-color="paper" aria-label="白" aria-pressed="true"></button>
+            <button class="color-swatch" type="button" data-color="peach" aria-label="コーラル" aria-pressed="false"></button>
+            <button class="color-swatch" type="button" data-color="lemon" aria-label="レモン" aria-pressed="false"></button>
+            <button class="color-swatch" type="button" data-color="mint" aria-label="ミント" aria-pressed="false"></button>
+            <button class="color-swatch" type="button" data-color="sky" aria-label="スカイ" aria-pressed="false"></button>
+            <button class="color-swatch" type="button" data-color="lilac" aria-label="ライラック" aria-pressed="false"></button>
+          </div>
+          <button class="save-button" type="submit">保存</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="google.keep.js"></script>
+  </body>
+</html>

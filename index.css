@@ -97,6 +97,12 @@ a { color: inherit; text-decoration: none; }
 .work-meta p { margin: 0 0 7px; color: #7a8580; font-size: 11px; }
 .work-meta h3 { margin: 0; font-family: "Noto Serif JP", serif; font-size: 18px; }
 .work-meta > span { font-family: "DM Sans", sans-serif; font-size: 11px; color: #929b97; }
+.work-card-link { display: block; color: inherit; text-decoration: none; }
+.work-card-link .work-image { transition: transform .35s ease, box-shadow .35s ease; }
+.work-card-link:hover .work-image { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(23,43,54,.12); }
+.work-card-link:focus-visible { outline: 2px solid var(--orange); outline-offset: 6px; }
+.work-image-english { background: #dde7ec; }
+.work-image-english img { width: 100%; height: 100%; object-fit: cover; }
 .process { background: var(--paper); }
 .process > h2 { margin: 34px 0 46px; font-family: "Noto Serif JP", serif; font-size: 42px; }
 .process-grid { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }

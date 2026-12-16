@@ -1,0 +1,487 @@
+@charset "UTF-8";
+
+html {
+  font-size: 100%;
+}
+body {
+  color: #333;
+  font-family: "游ゴシック体", "YuGothic", "游ゴシック Medium", "Yu Gothic Medium", "游ゴシック", "Yu Gothic", "メイリオ", sans-serif;
+  letter-spacing: 0.1em;
+}
+a {
+  color: #333;
+  text-decoration: none;
+}
+img {
+  max-width: 100%;
+  vertical-align: bottom;
+}
+li {
+  list-style: none;
+}
+/*
+コンテンツ幅を設定するための共通クラス
+*/
+.wrapper {
+  width: 100%;
+  max-width: 860px;
+  margin: 0 auto;
+}
+/*
+セクションタイトル用の共通クラス
+*/
+.section-title {
+  font-size: 2.25rem;
+  margin-bottom: 100px;
+  text-align: center;
+  position: relative;
+}
+/* 疑似要素でタイトル下に下線を引く */
+.section-title::after {
+  content: "";
+  width: 100px;
+  height: 3px;
+  background-color: #333;
+  display: block;
+  position: absolute;
+  bottom: -20px;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+}
+
+/*-------------------------------------------
+ヘッダー
+-------------------------------------------*/
+#header {
+  height: 100px;
+  padding: 40px 0 0 50px;
+}
+#header .site-title {
+  width: 100px;
+  line-height: 1px;
+}
+#header .site-title a {
+  display: block;
+}
+
+/*
+ハンバーガ―メニュー
+*/
+.hamburger {
+  width: 100px;
+  height: 100px;
+  background-color: #ff2a2a;
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 30;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.hamburger:hover {
+  opacity: 0.7;
+}
+/* ハンバーガーメニューの線の設定（メニューが閉じている時） */
+.hamburger span {
+  width: 50px;
+  height: 2px ;
+  background: #fff;
+  position: absolute;
+  left: 25px;
+  transition: 0.3s ease-in-out;
+}
+/* 1本目の線の位置を設定 */
+.hamburger span:nth-child(1) {
+  top: 36px;
+}
+/* 2本目の線の位置を設定 */
+.hamburger span:nth-child(2) {
+  top: 50px;
+}
+/* 3本目の線の位置を設定 */
+.hamburger span:nth-child(3) {
+  top: 64px;
+}
+/*
+ハンバーガーメニューの線の設定（メニューが開いている時）
+1本目の線を-45度回転
+*/
+.hamburger.active span:nth-child(1) {
+  top: 47px;
+  left: 25px;
+  background :#fff;
+  transform: rotate(-45deg);
+}
+/* 2本目と3本目は重ねて45度回転 */
+.hamburger.active span:nth-child(2),
+.hamburger.active span:nth-child(3) {
+  top: 47px;
+  background: #fff;
+  transform: rotate(45deg);
+}
+/*
+メニューの設定
+最初は閉じている状態なので、「opacity: 0;」「visibility: hidden;」
+で要素を非表示にしておく
+*/
+#navi {
+  width: 100%;
+  height: 100vh;
+  background-color: #ff2a2a;
+  color: #fff;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 20;
+  opacity: 0;
+  text-align: center;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+  visibility: hidden;
+}
+/*
+ハンバーガーメニューがクリックされた際に、jQueryで#naviにactiveクラスを追加して、
+メニューを表示させる。
+*/
+#navi.active {
+  opacity: 1;
+  visibility: visible;
+}
+#navi .logo {
+  width: 100px;
+  position: absolute;
+  top: 40px;
+  left: 50px;
+}
+#navi .menu {
+  margin: 80px 0 40px 0;
+}
+#navi .menu li {
+  margin-bottom: 20px;
+}
+#navi .menu a {
+  color: #fff;
+  font-weight: bold;
+}
+#navi .btn {
+  width: 250px;
+  border: solid 1px #fff;
+  color: #fff;
+  display: block;
+  font-weight: bold;
+  padding: 15px 0;
+  margin: 0 auto;
+  position: relative;
+  transition: 0.3s ease-in-out;
+}
+/* ボタンの右と下の線は疑似要素で設定 */
+#navi .btn::after {
+  content: "　";
+  width: 250px;
+  border-right: solid 1px #fff;
+  border-bottom: solid 1px #fff;
+  padding: 15px 0;
+  position: absolute;
+  right: -6px;
+  bottom: -6px;
+}
+#navi .btn:hover {
+  background-color: #fff;
+  color: #ff2a2a;
+}
+
+/*-------------------------------------------
+Mainvisual
+-------------------------------------------*/
+.mainvisual {
+  height: 720px;
+  position: relative;
+  margin-bottom: 120px;
+}
+/*
+テキストとボタンが画像の上に表示されるように「z-index」を設定
+*/
+.mainvisual .text {
+  position: absolute;
+  top: 280px;
+  left: 10%;
+  z-index: 10;
+}
+/*
+「text-shadow」で文字の輪郭に白い影をつけることで、
+文字が背景画像に埋もれないようにする
+*/
+.mainvisual .text .title {
+  font-size: 2.875rem;
+  font-weight: bold;
+  margin-bottom: 30px;
+  text-shadow: 0 4px 6px #fff;
+}
+.mainvisual .text .btn {
+  background-color: #ff2a2a;
+  /* 文字の下に影をつけてボタンに立体感を出す */
+  border-bottom: 6px solid #9a0413;
+  border-radius: 10px;
+  color: #fff;
+  font-size: 1.5rem;
+  display: block;
+  padding: 15px 35px;
+  text-align: center;
+  transition: 0.3s;
+  position: relative;
+}
+/*
+ボタンの右矢印
+上と右にボーダーを設定し、「transform: rotate(45deg)」で
+45度回転させることで矢印を作成
+positionで位置を調整する
+*/
+.mainvisual .text .btn::after {
+  content: "";
+  width: 16px;
+  height: 16px;
+  border-top: solid 3px #fff;
+  border-right: solid 3px #fff;
+  transform: rotate(45deg);
+  position: absolute;
+  top: 26px;
+  right: 30px;
+}
+/*
+ホバー時は、opacityで透過させながら「transform: scale(1.05);」で
+少しだけボタンのサイズを大きくする
+*/
+.mainvisual .text .btn:hover {
+  opacity: 0.9;
+  transform: scale(1.05);
+}
+/*
+メインビジュアル
+animationを使用して、画像をフェードイン、フェードアウトで切り替えを行う
+
+※画像のフェード切り替えは、CSSアニメーション以外にも
+jQueryのプラグインを使う等便利なやり方が色々ありますが、
+今回は学習のためにアニメーションを使用しています。
+*/
+.mainvisual .fade li {
+  width: 75%;
+  position: absolute;
+  top: 0;
+  right: 0;
+  /* 最初は3枚の画像を非表示にしておく */
+  opacity: 0;
+  /*
+  アニメーションを実行
+  fade：下で定義している「@keyframes fade」を実行
+  15s：「@keyframes fade」の処理を15秒かけて実行
+  infinite：アニメーションの処理を無限に繰り返す
+  */
+  animation: fade 15s infinite;
+}
+/*
+1枚目の画像のアニメーション実行タイミングを設定
+「animation-delay: 0s;」ですぐに実行
+*/
+.mainvisual .fade li:nth-child(1) {
+  animation-delay: 0s;
+}
+/*
+2枚目の画像のアニメーション実行タイミングを設定
+「animation-delay: 5s;」で5秒後に実行
+*/
+.mainvisual .fade li:nth-child(2) {
+  animation-delay: 5s;
+}
+/*
+3枚目の画像のアニメーション実行タイミングを設定
+「animation-delay: 10s;」で10秒後に実行
+*/
+.mainvisual .fade li:nth-child(3) {
+  animation-delay: 10s;
+}
+.mainvisual .fade li img {
+  width: 100%;
+  height: 720px;
+  object-fit: cover;
+}
+/*
+「box-shadow」で画像のまわりをぼかす
+*/
+.mainvisual .fade li::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  box-shadow: inset 0px 0px 20px 20px #fff;
+}
+/*
+アニメーション処理
+上の「animation」で15sを指定しているので下記の処理を15秒かけて実行
+0%が0秒を表し、100%が15秒後を表す。
+
+0%の「opacity: 0;」で非表示の状態からスタートし、
+15%になるまでの間に少しづつ画像を表示（フェードイン）させる。
+そこから30%の時点までは画像を表示させたままの状態を維持し、
+45%の時点に向けて画像を非表示（フェードアウト）する。
+そこから100%まで非表示の状態を維持する。
+*/
+@keyframes fade {
+  0% {
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  30% {
+    opacity: 1;
+  }
+  45% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+#reason{
+margin-bottom:120px;
+}
+#reason .bg{
+background:#ff2a2a;
+padding:80px 0;
+}
+#reason .slide{
+width:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+background:#fff;
+padding:5%;
+opacity:0;
+}
+#reason .slide img{
+width:auto;
+height:60px;
+margin-right:30px;
+}
+#reason .slide .title{
+color:#ff2a2a;
+display:block;
+font-size:1.75rem;
+font-weight:bold;
+}
+#reason .slide .text{
+display:block;
+font-size:1.125rem;
+}
+#reason .inview-slide-left{
+border-top-right-radius:20px;
+border-bottom-right-radius:20px;
+margin-bottom:40px;
+}
+#reason .slide-left{
+animation:slide-left 0.5s ease-out 0s 1 forwards;
+}
+@keyframes slide-left{
+0%{
+transform:translateX(-50%);
+}
+100%{
+opacity:1;
+transform:translateX(0);
+}
+}
+#reason .inview-slide-right{
+border-top-left-radius:20px;
+border-bottom-left-radius:20px;
+}
+#reason .slide-right{
+animation:slide-right 0.5s ease-out 1 forwards;
+}
+@keyframes slide-right{
+0%{
+transform:translateX(150%);
+}
+100%{
+opacity:1;
+transform:translateX(100%);
+}
+}
+#voice{
+margin-bottom:120px;
+}
+#voice .item-left,
+#voice .item-right{
+display:flex;
+align-items:flex-start;
+margin-bottom:60px;
+opacity:0;
+}
+#voice .item-left{
+justify-content:flex-start;
+}
+#voice .item-left:last-of-type{
+margin-bottom:0;
+}
+#voice .item-right{
+justify-content:flex-end;
+}
+#voice .student img{
+width:120px;
+background:#ccc;
+border-radius:50%;
+margin-bottom:10px;
+}
+#voice .student .name{
+font-size:0.75rem;
+text-align:center;
+}
+#voice .item-left .balloon-text,
+#voice .item-right .balloon-text{
+width:60%;
+display:flex;
+background:#e9f1fb;
+border-radius:15px;
+padding:20px;
+position:relative;
+justify-content:center;
+}
+#voice .item-left .balloon-text::before{
+content:"";
+position:absolute;
+top:60%;
+border:15px solid transparent;
+border-right:15px solid #e9f1fb;
+top:60%;
+left:0;
+margin-left:-30px
+}
+#voice .item-right .balloon-text::before{
+content:"";
+position:absolute;
+border:15px solid transparent;
+border-left:solid 15px #e9f1fb;
+top:60%;
+right:0;
+margin-right:-30px;
+}
+#voice .item-left .balloon-text{
+margin-left:25px;
+}
+#voice .item-right .balloon-text{
+margin-right:25px;
+}
+#voice .balloon{
+animation:balloon 0.5s ease-out 0s 1 forwards;
+}
+@keyframes balloon{
+0%{
+transform:scale(0.1);
+opacity:0;
+}
+100%{
+transform:scale(1);
+opacity:1;
+}
+}
