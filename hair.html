@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ヘアサロン</title>
+    <link rel="icon" href="designer/Designer (1).png">
+    <link rel="stylesheet" href="https://unpkg.com/ress/dist/ress.min.css">
+    <link rel="stylesheet" href="hair.css">
+</head>
+<body>
+<header id="header" class="wrapper"><a href="hair.html"><h1 class="site-title">your style</h1></a>
+    <nav id="navi">
+        <ul class="nav-list">
+            <li><a href="#about">About</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#staff">Staff</a></li>
+            <li><a href="#book">予約</a></li>
+        </ul>
+    </nav>
+</header>
+<div class="mainvisual"><img src="designer/Designer.png" alt="">
+    <a class="btn" href="#book">ご予約</a>
+</div>
+<section id="about" class="wrapper">
+    
+    <div class="about-flex">
+        <div class="text">
+        <h2 class="section-title">About</h2>
+        <p>鏡を見るのが、楽しみになりたい</p>
+        <p>なりたい自分になりたい</p>
+        <p>新たな自分と出会いたい</p>
+        <p>その理想かなえます。</p>
+        <p>店内は落ち着いた雰囲気で、リラックスできる空間です。</p>
+        </div>
+      <img class="top-image" src="designer\Designer (4).png" alt="">
+    </div>
+</section>
+<section id="menu" class="wrapper">
+    <h2 class="section-title">メニューと料金</h2>
+    <div class="all-price">
+    <dl class="price">
+  <dt>前髪カット</dt><dd>1,100円</dd>
+  <dt>トリートメント</dt><dd>3,300円</dd>
+  <dt>カット</dt><dd>4,400円</dd>
+  <dt>ヘッドスパ</dt><dd>4,400円</dd>
+  </dl>
+  <dl class="price">
+  <dt>カラー</dt><dd>7,700円</dd>
+  <dt>パーマ</dt><dd>8,800円</dd>
+  <dt>カット＋カラー</dt><dd>11,000円</dd>
+  <dt>カット＋パーマ</dt><dd>12,100円</dd>
+</dl></div>
+<p><small>※税込・サンプル料金です。長さにより追加料金がかかります</small></p>
+</section>
+<section id="staff" class="wrapper">
+    <h2 class="section-title">スタッフ紹介</h2>
+    <ul class="staff-flex">
+        <li><div class="profile">
+            <h3 class="name">佐藤 みき</h3>
+            <p>スタイリスト・歴6年</p>
+            <p>あなたの要望と理想をかなえます。</p></div>
+            <img src="designer\Designer (2).png" alt="">
+        </li>
+        <li>
+            <div class="profile">
+                <h3 class="name">金子 けんた</h3>
+                <p>店長・歴10年</p>
+                <p>毎日のヘアセットをもっと楽にします。</p>
+            </div>
+            <img src="designer/Designer (3).png" alt="">
+        </li>
+    </ul>
+</section>
+<section id="book" class="wrapper">
+    <h2 class="section-title">ご予約</h2>
+    <form action="#">
+        <dl class="form-list">
+            <dt><label for="name">名前</label><span>必須</span></dt>
+            <dd><input type="text" id="name" name="your-name"></dd>
+            <dt><label for="tel">電話番号</label><span>必須</span></dt>
+            <dd><input type="text" name="your-tel" id="tel"></dd>
+            <dt><label for="reservation">予約日時</label><span>必須</span></dt>
+            <dd><input type="date" name="your-reservation" id="reservation">
+           <select name="time" required>
+            <option value="">時間を選択</option>
+            <option>9:00</option><option>10:00</option>
+            <option>11:00</option><option>12:00</option>
+           <option>13:00</option><option>14:00</option>
+           <option>15:00</option><option>16:00</option>
+           <option>17:00</option>
+           </select>
+            </dd>
+            <dt>オプション</dt>
+            <dd class="option"><label><input type="radio" name="your-option" value="なし" checked>なし</label>
+        <label><input type="radio" name="your-option" value="トリートメント">トリートメント</label>
+       <label><input type="radio" name="your-option" value="ヘッドスパ">ヘッドスパ</label></dd>
+        </dl>
+        <button type="submit" class="submit">予約する</button>
+    </form>
+</section>
+<footer id="footer"> 
+<div class="wrapper">
+<ul class="footer-flex">
+  <li><a href="#">美容室情報</a></li>
+  <li><a href="#">お問い合わせ</a></li>
+  <li><a href="#">プライバシーポリシー</a></li>
+  <li><a href="#">SNS</a>
+   <div class="sns">
+    <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a>
+    <a href="https://twitter.com/" target="_blank" rel="noopener noreferrer">Twitter</a>
+    <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">Facebook</a>
+</div>
+</li>
+<li><p class="title">アクセス</p>
+<dl class="address">
+        <dt>店名</dt>
+        <dd>ヘアサロン your style</dd>
+        <dt>住所</dt>
+        <dd>000-0000 東京都〇〇区〇〇丁目</dd>
+        <dt>電話番号</dt>
+        <dd>000-0000-0000</dd>
+         <dt>営業時間</dt>
+        <dd>9:00～17：00</dd>
+        <dt>最寄り駅</dt>
+        <dd>〇〇駅 徒歩5分
+        </dd>
+    </dl>
+</li>
+</ul>
+</div>
+<div class="copy">
+<p class="copyright">©ヘアサロン your style</p></div>
+</footer>
+</body>
+</html>
