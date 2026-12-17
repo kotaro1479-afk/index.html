@@ -1,12 +1,21 @@
 @charset "utf-8";
 html{
 font-size:100%;
+width:100%;
+overflow-x:hidden;
 }
 body{
 background:#f1f1f1;
+width:100%;
+max-width:100%;
+overflow-x:hidden;
+}
+*{
+box-sizing:border-box;
 }
 img{
 max-width:100%;
+height:auto;
 }
 li{
 list-style:none;
@@ -170,9 +179,7 @@ padding-bottom:50px;
 .footer-flex li{
 width:20%;
 }
-.footer-flex li a{
 
-}
 .copy{
 background:#333;
 padding:10px 0;
@@ -281,5 +288,154 @@ margin-right:10px;
 .submit:hover{
 background:white;
 color:#333;
+}
+
+@media (max-width: 768px){
+  .wrapper{
+    width:100%;
+    padding-left:16px;
+    padding-right:16px;
+  }
+  #header{
+    flex-direction:column;
+    align-items:flex-start;
+    padding:16px;
+  }
+  .nav-list{
+    width:100%;
+    flex-wrap:wrap;
+  }
+  .nav-list li,
+  .nav-list li:nth-child(4){
+    padding:8px 12px;
+    margin:0;
+  }
+  .mainvisual{
+    display:block;
+    width:100%;
+  }
+  .mainvisual img{
+    width:100%;
+  }
+  .mainvisual .btn{
+    top:auto;
+    bottom:16px;
+    left:16px;
+    padding:12px 24px;
+    font-size:1rem;
+  }
+  .about-flex{
+    flex-direction:column;
+  }
+  #about .text,
+  #about img{
+    width:100%;
+  }
+  #about .text{
+    line-height:2.2em;
+  }
+  #about p{
+    width:auto;
+  }
+  #about img{
+    height:auto;
+  }
+  .all-price{
+    width:100%;
+    padding:20px 12px;
+  }
+  .price{
+    width:100%;
+    padding-right:0;
+  }
+  .price dt{
+    width:58%;
+    padding-left:8px;
+  }
+  .price dd{
+    width:42%;
+    padding-left:8px;
+  }
+  .staff-flex{
+    flex-direction:column;
+  }
+  .staff-flex li{
+    flex-direction:column;
+  }
+  #staff img,
+  #staff .profile{
+    width:100%;
+  }
+  .form-list{
+    font-size:1rem;
+  }
+  .form-list dt,
+  .form-list dd{
+    width:100%;
+  }
+  .form-list dt{
+    padding:16px;
+  }
+  .form-list dd{
+    padding:16px;
+  }
+  .form-list dt span{
+    margin-left:12px;
+  }
+  #reservation,
+  .form-list select{
+    width:100%;
+  }
+  .form-list select{
+    margin-top:10px;
+  }
+  .footer-flex{
+    flex-direction:column;
+    padding:30px 0;
+    gap:24px;
+  }
+  .footer-flex li,
+  .footer-flex li:nth-child(4){
+    width:100%;
+    padding-right:0;
+  }
+  .sns a{
+    display:inline-block;
+    padding-left:0;
+    margin:10px;
+  }
+  .address{
+    padding:0 16px;
+  }
+}
+
+@media (max-width: 480px){
+  .wrapper{
+    padding-left:8px;
+    padding-right:8px;
+  }
+  .site-title{
+    padding:8px 20px;
+  }
+  .section-title{
+    margin-bottom:40px;
+  }
+  .all-price{
+    margin-bottom:40px;
+  }
+  .price dt,
+  .price dd{
+    font-size:1rem;
+  }
+  .price dt{
+    width:55%;
+  }
+  .price dd{
+    width:45%;
+  }
+  .option label{
+    display:block;
+    margin:8px 0;
+  }
 }
 

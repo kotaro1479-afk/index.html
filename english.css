@@ -1,9 +1,15 @@
 @charset "utf-8";
 html{
 font-size:100%;
+width:100%;
+overflow-x:hidden;
+}
+*{
+box-sizing:border-box;
 }
 img{
 max-width:100%;
+height:auto;
 }
 a{
 text-decoration:none;
@@ -12,6 +18,9 @@ color:#333;
 body{
 font-size:0.875rem;
 color:#333;
+width:100%;
+max-width:100%;
+overflow-x:hidden;
 }
 .site-title{
 width:120px;
@@ -156,7 +165,6 @@ padding:0 20px;
 #price td{
 text-align:center;
 padding:20px 40px;
-font-size:
 }
 #price th{
 background:yellow;
@@ -205,4 +213,143 @@ background:#333;
 .copyright{
 text-align:center;
 color:#fff;
+}
+
+@media (max-width: 768px){
+  #header,
+  #navi,
+  #navi ul{
+    width:100%;
+    max-width:100%;
+  }
+  .wrapper{
+    width:100%;
+    padding:0 20px;
+  }
+  #header{
+    flex-direction:column;
+  }
+  .site-title{
+    margin:0;
+  }
+  #navi{
+    width:100%;
+    margin:0;
+    padding:0 10px;
+  }
+  #navi ul{
+    flex-wrap:wrap;
+    justify-content:center;
+    padding:10px 0 20px;
+  }
+  #navi li,
+  #navi li:last-child{
+    flex:0 1 auto;
+    margin:6px;
+    padding:8px 12px;
+  }
+  #navi li:hover{
+    padding-bottom:8px;
+  }
+  .section-title{
+    margin-bottom:40px;
+  }
+  #intro p{
+    font-size:1.1rem;
+  }
+  #intro .large{
+    font-size:1.5rem;
+  }
+  #reason .reason-list dt,
+  #reason .reason-list dd{
+    width:100%;
+  }
+  #reason .reason-list dt{
+    padding:12px 0 4px;
+  }
+  #reason .reason-list dd{
+    padding:4px 0 16px;
+  }
+  #plan .plan-list{
+    flex-direction:column;
+  }
+  .plan-list li{
+    width:100%;
+    margin-bottom:40px;
+  }
+  .plan-list li img{
+    width:100%;
+  }
+  .table-wrap{
+    width:100%;
+    overflow-x:auto;
+  }
+  #price th,
+  #price td{
+    font-size:1.1rem;
+    padding:12px;
+  }
+  #question{
+    font-size:1.1rem;
+  }
+  #question dd{
+    margin-bottom:60px;
+    font-size:1.2rem;
+  }
+  .footer-flex{
+    flex-direction:column;
+    align-items:center;
+    gap:24px;
+    padding:40px 20px;
+  }
+  .footer-flex li{
+    width:auto;
+  }
+}
+
+@media (max-width: 480px){
+  body{
+    font-size:0.8125rem;
+  }
+  .wrapper{
+    padding:0 16px;
+  }
+  .site-title{
+    width:100px;
+  }
+  #navi ul{
+    align-items:stretch;
+  }
+  #navi li{
+    flex:1 1 calc(50% - 12px);
+    width:auto;
+    text-align:center;
+  }
+  #navi li:last-child{
+    flex:1 1 calc(50% - 12px);
+    width:auto;
+  }
+  .section-title{
+    font-size:1.5rem;
+  }
+  #intro p,
+  #reason .reason-list dd,
+  #question{
+    line-height:1.7;
+  }
+  #intro .large{
+    font-size:1.35rem;
+  }
+  .cheap,
+  .bargen{
+    font-size:1.25rem;
+  }
+  #price th,
+  #price td{
+    font-size:0.9rem;
+    padding:10px 8px;
+  }
+  #question dd{
+    margin-bottom:40px;
+  }
 }
