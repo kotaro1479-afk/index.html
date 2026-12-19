@@ -281,3 +281,98 @@ margin:0 auto;
 display: block;
 width:30%;
 }
+@media screen and (max-width:600px){
+.wrapper{
+width:1200px;
+}
+.mainvisual{
+width:1200px;
+}
+.mainvisual .btn{
+font-size:1.3rem;
+left:40%;
+top:87%;
+}
+.mainvisual .company-name{
+font-size:1rem;
+}
+#footer{
+width:1200px;
+}
+#contact{
+margin-bottom:0;
+}
+}
+
+@media screen and (max-width:1000px){
+.mainvisual .btn{
+font-size:1rem;
+padding:10px 20px;
+top:90%;
+left:40%;
+}
+.mainvisual img{
+height:700px;
+object-fit:cover
+}
+.mainvisual .company-name{
+font-size:1rem;
+}
+#header{
+font-size:0.75rem;
+}
+.site-title{
+margin-left:10px;
+}
+#worry .img{
+width:80%;
+}
+#worry .img img{
+height:440px;
+object-fit:cover;
+} 
+#worry .worry-list{
+width:90%;
+line-height:1.4rem;
+}
+#worry .content-title{
+font-size:1rem;
+margin-right:30px;
+}
+#reason{
+padding-left:20px;
+}
+#reason .reason-list{
+width:600px;
+}
+#reason .reason-result{
+margin-top:15px;
+}
+#example .example-flex{
+gap:10px;
+margin:0 10px;
+}
+#example .content-title{
+font-size:0.9rem;
+text-align:center;
+}
+#example .example-flex li{
+border-radius:15px;
+font-size:0.75rem;
+background:#d2ffc7;
+margin-bottom:3px;
+padding-bottom:10px;
+}
+#example .detail-flex{
+padding-left:10px;
+}
+#process .process-list{
+padding-left:10px;
+}
+#question details{
+width:600px;
+}
+#contact{
+margin-bottom:0;
+}
+}
